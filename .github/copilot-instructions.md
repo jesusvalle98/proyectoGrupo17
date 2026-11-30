@@ -1,0 +1,1 @@
+- Redacta siempre los mensajes de commit en español, manteniendo la convención de Conventional Commits en el prefijo o título si aplica (por ejemplo, `feat: ...` o `feat: añadir ...`).
