@@ -8,6 +8,9 @@ from app.database import DatabaseSetupError, initialize_database
 
 
 DATABASE_URL = "mysql+mysqlconnector://user:password@localhost:3306/reciclaje"
+MARIADB_DATABASE_URL = (
+    "mariadb+mariadbconnector://user:password@localhost:3306/reciclaje"
+)
 
 
 class FakeResult:
@@ -48,9 +51,11 @@ class FakeEngine:
         self.disposed = True
 
 
+@pytest.mark.parametrize("database_url", [DATABASE_URL, MARIADB_DATABASE_URL])
 def test_initialize_runs_schema_and_seed_when_database_is_absent(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
+    database_url: str,
 ):
     connection = FakeConnection()
     engine = FakeEngine(connection)
@@ -65,7 +70,7 @@ def test_initialize_runs_schema_and_seed_when_database_is_absent(
         encoding="utf-8",
     )
 
-    initialize_database(DATABASE_URL, sql_directory=tmp_path)
+    initialize_database(database_url, sql_directory=tmp_path)
 
     assert any("CREATE DATABASE reciclaje" in sql for sql in connection.statements)
     assert not any("DROP DATABASE" in sql for sql in connection.statements)
@@ -149,6 +154,11 @@ def test_database_url_is_loaded_from_environment(monkeypatch: pytest.MonkeyPatch
 def test_database_url_rejects_other_database_name():
     with pytest.raises(DatabaseSetupError, match="reciclaje"):
         initialize_database("mysql+mysqlconnector://user:password@localhost:3306/other")
+
+
+def test_database_url_rejects_unsupported_driver():
+    with pytest.raises(DatabaseSetupError, match="mariadb\\+mariadbconnector"):
+        initialize_database("postgresql://user:password@localhost/reciclaje")
 
 
 def test_connection_error_returns_controlled_message(

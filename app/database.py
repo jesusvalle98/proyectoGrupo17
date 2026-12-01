@@ -8,6 +8,10 @@ from sqlalchemy.exc import SQLAlchemyError
 
 DATABASE_NAME = "reciclaje"
 SQL_DIRECTORY = Path(__file__).resolve().parent.parent / "bd"
+SUPPORTED_DRIVERS = {
+    "mysql+mysqlconnector",
+    "mariadb+mariadbconnector",
+}
 
 
 class DatabaseSetupError(RuntimeError):
@@ -44,16 +48,18 @@ def initialize_database(
     sql_directory: Path = SQL_DIRECTORY,
 ) -> None:
     if not database_url:
-        raise DatabaseSetupError("DATABASE_URL es obligatoria para inicializar MySQL.")
+        raise DatabaseSetupError(
+            "DATABASE_URL es obligatoria para inicializar la base de datos."
+        )
 
     try:
         database_url_config = make_url(database_url)
     except SQLAlchemyError as error:
         raise DatabaseSetupError("DATABASE_URL no tiene un formato válido.") from error
 
-    if database_url_config.drivername != "mysql+mysqlconnector":
+    if database_url_config.drivername not in SUPPORTED_DRIVERS:
         raise DatabaseSetupError(
-            "DATABASE_URL debe usar el esquema mysql+mysqlconnector."
+            "DATABASE_URL debe usar mysql+mysqlconnector o mariadb+mariadbconnector."
         )
     if database_url_config.database != DATABASE_NAME:
         raise DatabaseSetupError(
@@ -88,7 +94,7 @@ def initialize_database(
         raise
     except SQLAlchemyError as error:
         raise DatabaseSetupError(
-            "No se pudo conectar o inicializar MySQL. "
+            "No se pudo conectar o inicializar la base de datos. "
             "Verifique DATABASE_URL, el servidor y los permisos de la cuenta."
         ) from error
     finally:
