@@ -10,7 +10,7 @@ los requisitos de [`../../proyecto_web_3.md`](../../proyecto_web_3.md).
 
 ## Incluido
 
-- Factory Flask, configuración y conexión a MySQL.
+- Factory Flask, configuración y conexión a MySQL/MariaDB.
 - Inicio y cierre de sesión web.
 - Inicio de sesión JWT para la API y autorización por rol.
 - Vista de usuarios para que un administrador consulte cuentas y asigne los

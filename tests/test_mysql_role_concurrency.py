@@ -15,7 +15,7 @@ from app.extensions import db
 TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL")
 pytestmark = pytest.mark.skipif(
     not TEST_DATABASE_URL,
-    reason="Set TEST_DATABASE_URL to an isolated MySQL database to run this check",
+    reason="Set TEST_DATABASE_URL to an isolated MySQL/MariaDB database to run this check",
 )
 
 

@@ -36,7 +36,7 @@ pytest
 ## Pruebas automáticas
 
 Las pruebas usan `create_app` con `TESTING=True` y SQLite en memoria. Las
-pruebas de compatibilidad de esquema usan MySQL aislado mediante
+pruebas de compatibilidad de esquema usan MySQL/MariaDB aislado mediante
 `TEST_DATABASE_URL`; nunca se conectan a producción.
 
 Casos requeridos:
