@@ -4,6 +4,8 @@ from dataclasses import dataclass
 
 from flask import current_app, request, url_for
 
+from app.modules import Entregas
+
 
 @dataclass(frozen=True)
 class NavigationItem:
@@ -21,6 +23,7 @@ NAVIGATION_ITEMS = (
     NavigationItem("Retiros", "retiros.listar", "truck"),
     NavigationItem("Reportes", "reportes.index", "chart-column"),
     NavigationItem("Usuarios", "admin.usuarios", "users", ("admin",)),
+    Entregas.listar
 )
 
 
