@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2>Registrar nueva entrega</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label>Responsable</label>
+            <input type="text" class="form-control" name="responsable" required>
+        </div>
+        <div class="mb-3">
+            <label>Punto de Acopio</label>
+            <select name="id_punto" class="form-select" required>
+                <option value="">Seleccione un punto</option>
+
+                {% for punto in puntos %}
+                    <option value="{{ punto.id }}">
+                        {{ punto.nombre }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Tipo de material</label>
+
+            <select name="id_tipo" class="form-select" required>
+                <option value="">Seleccione un material</option>
+
+                {% for material in materiales %}
+                <option value="{{ material.id_tipo }}">
+                    {{ material.nombre }}
+                </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Fecha</label>
+            <input type="date" class="form-control" name="fecha" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Peso (Kg)</label>
+            <input type="number" name="peso_kg" step="0.01" min="0.01" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">Registrar Entrega</button>
+
+        <a href="{{ url_for('entregas.listar') }}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+
+{% endblock %}
