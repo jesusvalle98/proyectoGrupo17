@@ -4,6 +4,7 @@
 <div class="container mt-4">
     <h2>Registrar nueva entrega</h2>
     <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="mb-3">
             <label>Responsable</label>
             <input type="text" class="form-control" name="responsable" required>
@@ -14,7 +15,7 @@
                 <option value="">Seleccione un punto</option>
 
                 {% for punto in puntos %}
-                    <option value="{{ punto.id }}">
+                    <option value="{{ punto.id_punto }}">
                         {{ punto.nombre }}
                     </option>
                 {% endfor %}

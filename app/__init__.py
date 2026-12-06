@@ -14,7 +14,7 @@ from app.config import Config
 from app.extensions import csrf, db, jwt, login_manager
 from app.main import main_bp
 from app.models import User
-from app.modules import Entregas
+#from app.modules import Entregas
 from app.security.tokens import create_user_token
 
 #importacion de blueprint para entregas
@@ -57,7 +57,7 @@ def create_app(config: dict[str, Any] | None = None) -> Flask:
     app.register_blueprint(admin_bp)
 
     #creacion de blueprint para entregas
-    app.register_blueprint(Entregas.bp, url_prefix="/entregas")
+    app.register_blueprint(entregas_bp, url_prefix="/entregas")
 
     @app.context_processor
     def inject_shared_template_values() -> dict[str, Any]:
