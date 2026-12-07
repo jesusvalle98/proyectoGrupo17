@@ -7,6 +7,7 @@ from flask import (
     request,
     redirect,
     url_for,
+    abort,
     flash,
     current_app
 )
@@ -109,6 +110,8 @@ def listar():
 @bp.route("/registrar", methods=["GET", "POST"])
 @login_required
 def registrar():
+    if current_user.rol != "admin":
+        abort(403)
 
     # 1. Obtener puntos de acopio
     puntos = db.session.execute(

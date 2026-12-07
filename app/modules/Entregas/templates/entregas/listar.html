@@ -6,11 +6,13 @@
     
     <div class="d-flex justify-content-between mb-3">
         <h2>Historial de entregas</h2>
+        {% if current_user.is_authenticated and current_user.rol == "admin" %}
 
-        <a href="{{ url_for('entregas.registrar') }}"
-           class="btn btn-success">
-            Nueva entrega
-        </a>
+            <a href="{{ url_for('entregas.registrar') }} "
+             class="btn btn-primary-app d-inline-flex align-items-center gap-2"> <i data-lucide="plus" aria-hidden="true"></i>
+                Nueva entrega
+            </a>
+        {% endif %}
     </div>
     <!-- Filtros -->
     <form method="GET" class="card p-3 mb-4">
@@ -84,7 +86,7 @@
         </div>
 
         <div class="mt-3">
-            <button class="btn btn-primary">
+            <button class="btn btn-outline-success">
                 Buscar
             </button>
 
