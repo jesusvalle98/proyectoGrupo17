@@ -231,3 +231,13 @@ Cada módulo de negocio se integra mediante los siguientes pasos:
 Los endpoints JSON protegidos requieren `Authorization: Bearer <JWT>`. El
 inicio de sesión de la API es el único endpoint público. La navegación muestra
 deshabilitados los módulos cuyos endpoints aún no están registrados.
+
+
+## Módulo 2: Puntos de acopio y materiales
+
+El sistema incluye administración web de los catálogos de puntos de acopio y tipos de materiales. Ambos módulos permiten listar, registrar, editar y eliminar registros. Las eliminaciones se realizan únicamente cuando no existen entregas asociadas; la base de datos conserva además las claves foráneas con `ON DELETE RESTRICT` como protección adicional.
+
+- Puntos de acopio: `/puntos/`
+- Tipos de materiales: `/materiales/`
+
+Las vistas utilizan formularios y tablas de Bootstrap 5.3.3, validación de campos, mensajes flash y protección CSRF.
