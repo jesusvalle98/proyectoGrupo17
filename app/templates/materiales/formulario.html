@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if material else 'Registrar' }} material · Sistema de Gestión de Residuos Reciclables{% endblock %}
+{% block content %}
+  <header class="page-header">
+    <p class="eyebrow">Módulo 2 · Tipos de materiales</p>
+    <h1 class="page-title">{{ 'Editar material' if material else 'Registrar material' }}</h1>
+    <p class="text-secondary">{{ 'Actualiza el nombre del material seleccionado.' if material else 'Ingresa el nombre del material reciclable que manejará el sistema.' }}</p>
+  </header>
+  <section class="card table-card" style="max-width: 720px">
+    <div class="card-body p-4">
+      <form method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-4">
+          <label class="form-label" for="nombre">Nombre del material <span class="text-danger">*</span></label>
+          <input class="form-control" id="nombre" name="nombre" maxlength="50" required value="{{ request.form.get('nombre', material.nombre if material else '') }}" placeholder="Ej. Plástico PET">
+          <div class="form-text">Máximo 50 caracteres. El nombre debe ser único.</div>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-primary-app" type="submit">{{ 'Guardar cambios' if material else 'Registrar material' }}</button>
+          <a class="btn btn-outline-secondary" href="{{ url_for('materiales.listar') }}">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </section>
+{% endblock %}

@@ -13,6 +13,8 @@ from app.auth import auth_bp
 from app.config import Config
 from app.extensions import csrf, db, jwt, login_manager
 from app.main import main_bp
+from app.puntos import puntos_bp
+from app.materiales import materiales_bp
 from app.models import User
 from app.security.tokens import create_user_token
 
@@ -51,6 +53,8 @@ def create_app(config: dict[str, Any] | None = None) -> Flask:
     app.register_blueprint(api_bp)
     app.register_blueprint(main_bp)
     app.register_blueprint(admin_bp)
+    app.register_blueprint(puntos_bp)
+    app.register_blueprint(materiales_bp)
 
     @app.context_processor
     def inject_shared_template_values() -> dict[str, Any]:
