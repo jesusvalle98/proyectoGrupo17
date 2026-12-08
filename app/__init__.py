@@ -16,7 +16,11 @@ from app.main import main_bp
 from app.puntos import puntos_bp
 from app.materiales import materiales_bp
 from app.models import User
+#from app.modules import Entregas
 from app.security.tokens import create_user_token
+
+#importacion de blueprint para entregas
+from app.modules.Entregas import bp as entregas_bp
 
 
 def create_app(config: dict[str, Any] | None = None) -> Flask:
@@ -55,6 +59,9 @@ def create_app(config: dict[str, Any] | None = None) -> Flask:
     app.register_blueprint(admin_bp)
     app.register_blueprint(puntos_bp)
     app.register_blueprint(materiales_bp)
+
+    #creacion de blueprint para entregas
+    app.register_blueprint(entregas_bp, url_prefix="/entregas")
 
     @app.context_processor
     def inject_shared_template_values() -> dict[str, Any]:
