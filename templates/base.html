@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>
+      {% block title %}Sistema de Gestión de Residuos Reciclables{% endblock %}
+    </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="{{ url_for('static', filename='css/app.css') }}"
+      rel="stylesheet"
+    />
+
+    {% block head %}{% endblock %}
+  </head>
+
+  <body>
+    {% if request.path != '/form-login' %}
+
+    <header class="topbar">
+      <a class="brand" href="/dashboard">
+        <i data-lucide="recycle" aria-hidden="true"></i>
+      </a>
+
+      <span class="system-name">
+        Sistema de Gestión de Residuos Reciclables
+      </span>
+
+      <div class="topbar-user" id="datosUsuario" style="display: none">
+        <span id="nombreUsuario"></span>
+
+        <span class="role-badge" id="rolUsuario"></span>
+
+        <button
+          type="button"
+          class="btn btn-outline-light btn-sm"
+          onclick="cerrarSesion()"
+        >
+          Cerrar sesión
+        </button>
+      </div>
+    </header>
+
+    <nav class="main-navigation">
+      <a href="/dashboard" class="nav-link">
+        <i data-lucide="home"></i>
+        Inicio
+      </a>
+
+      <a href="/puntos_acopio" class="nav-link">
+        <i data-lucide="map-pin"></i>
+        Puntos de acopio
+      </a>
+
+      <a href="/materiales" class="nav-link">
+        <i data-lucide="recycle"></i>
+        Materiales
+      </a>
+
+      <a href="/entregas" class="nav-link">
+        <i data-lucide="package"></i>
+        Entregas
+      </a>
+
+      <a href="/retiros" class="nav-link">
+        <i data-lucide="truck"></i>
+        Retiros
+      </a>
+    </nav>
+
+    {% endif %}
+
+    <main class="main-content">{% block content %}{% endblock %}</main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+    <script>
+      const token = localStorage.getItem("access_token");
+
+      if (window.location.pathname !== "/form-login") {
+        if (token) {
+          fetch("/api/usuario-actual", {
+            method: "GET",
+            headers: {
+              Authorization: "Bearer " + token,
+            },
+          })
+            .then((respuesta) => {
+              if (!respuesta.ok) {
+                localStorage.removeItem("access_token");
+                window.location.href = "/form-login";
+                return null;
+              }
+
+              return respuesta.json();
+            })
+            .then((usuario) => {
+              if (usuario) {
+                document.getElementById("nombreUsuario").textContent =
+                  usuario.nombre;
+
+                document.getElementById("rolUsuario").textContent = usuario.rol;
+
+                document.getElementById("datosUsuario").style.display = "flex";
+
+                const saludo = document.getElementById("saludoUsuario");
+
+                if (saludo) {
+                  saludo.textContent = "Hola, " + usuario.nombre;
+                }
+              }
+            });
+        } else {
+          window.location.href = "/form-login";
+        }
+      }
+
+      function cerrarSesion() {
+        localStorage.removeItem("access_token");
+        window.location.href = "/form-login";
+      }
+    </script>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

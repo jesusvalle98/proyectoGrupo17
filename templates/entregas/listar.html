@@ -1,0 +1,88 @@
+
+{% extends "base.html" %}
+
+{% block title %}Historial de entregas{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Historial de entregas</h2>
+            <p class="text-secondary">Consulta las entregas de materiales reciclables.</p>
+        </div>
+
+        <a href="/entregas/nuevo" class="btn btn-primary-app">
+            Registrar entrega
+        </a>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label for="buscarEntrega" class="form-label">
+                        Buscar entrega
+                    </label>
+                    <input type="text" id="buscarEntrega"
+                           class="form-control"
+                           placeholder="Buscar por responsable, punto o material">
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label for="filtroEstado" class="form-label">
+                        Estado
+                    </label>
+                    <select id="filtroEstado" class="form-select">
+                        <option value="">Todos los estados</option>
+                        <option value="almacenado">Almacenado</option>
+                        <option value="retirado">Retirado</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label for="filtroFecha" class="form-label">
+                        Fecha
+                    </label>
+                    <input type="date" id="filtroFecha" class="form-control">
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Fecha</th>
+                        <th>Responsable</th>
+                        <th>Punto de acopio</th>
+                        <th>Material</th>
+                        <th>Peso (Kg)</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaEntregas">
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/entregas.js') }}"></script>
+{% endblock %}
