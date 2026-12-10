@@ -1,36 +1,122 @@
+
 {% extends "base.html" %}
 
-{% block title %}Usuarios · Sistema de Gestión de Residuos Reciclables{% endblock %}
+{% block title %}Administración de usuarios{% endblock %}
 
 {% block content %}
-  <header class="page-header">
+
+<div class="page-header">
     <p class="eyebrow">Administración</p>
     <h1 class="page-title">Usuarios</h1>
-    <p class="text-secondary">Consulta las cuentas y administra sus roles.</p>
-  </header>
+    <p class="text-secondary">Registra y administra las cuentas del sistema.</p>
+</div>
 
-  <div id="user-feedback" class="visually-hidden" role="status" aria-live="polite"></div>
-  <div class="card table-card">
-    <div class="table-responsive">
-      <table class="table table-hover align-middle mb-0">
-        <thead>
-          <tr>
-            <th scope="col">Nombre</th>
-            <th scope="col">Correo electrónico</th>
-            <th scope="col">Rol</th>
-            <th scope="col">Acciones</th>
-          </tr>
-        </thead>
-        <tbody id="users-table-body">
-          <tr>
-            <td colspan="4" class="text-center py-4">Cargando usuarios…</td>
-          </tr>
-        </tbody>
-      </table>
+<div id="user-feedback" class="visually-hidden" role="status" aria-live="polite"></div>
+
+<!-- Formulario de usuarios -->
+<div class="card mb-4">
+    <div class="card-body">
+
+        <h5 class="card-title" id="form-title">Registrar nuevo usuario</h5>
+
+        <form id="user-form">
+
+            <input type="hidden" id="user-id">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label for="user-name" class="form-label">Nombre completo</label>
+                    <input
+                        type="text"
+                        id="user-name"
+                        class="form-control"
+                        placeholder="Ingrese el nombre"
+                        required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="user-email" class="form-label">Correo electrónico</label>
+                    <input
+                        type="email"
+                        id="user-email"
+                        class="form-control"
+                        placeholder="Ingrese el correo"
+                        required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="user-password" class="form-label">Contraseña</label>
+                    <input
+                        type="password"
+                        id="user-password"
+                        class="form-control"
+                        placeholder="Ingrese la contraseña">
+                    <small class="text-secondary">
+                        Obligatoria al registrar. Al editar, déjela vacía para conservar la actual.
+                    </small>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="user-role" class="form-label">Rol del usuario</label>
+                    <select id="user-role" class="form-select" required>
+                        <option value="operador">Operador</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="btn-save-user">
+                Registrar usuario
+            </button>
+
+            <button type="button" class="btn btn-secondary" id="btn-cancel-edit" hidden>
+                Cancelar edición
+            </button>
+
+        </form>
+
     </div>
-  </div>
+</div>
+
+
+<!-- Tabla de usuarios -->
+<div class="card table-card">
+
+    <div class="card-body">
+        <h5 class="card-title">Usuarios registrados</h5>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo electrónico</th>
+                    <th>Rol</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="users-table-body">
+                <tr>
+                    <td colspan="4" class="text-center py-4">
+                        Cargando usuarios...
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
 {% endblock %}
 
+
 {% block scripts %}
-  <script src="{{ url_for('static', filename='js/users.js') }}"></script>
+<script src="{{ url_for('static', filename='js/users.js') }}"></script>
 {% endblock %}

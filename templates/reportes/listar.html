@@ -1,0 +1,169 @@
+
+{% extends "base.html" %}
+
+{% block title %}Reportes y estadísticas{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Reportes y estadísticas</h2>
+            <p class="text-muted">Consulta la información de los materiales recolectados.</p>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Filtrar por fechas</h5>
+
+            <div class="row align-items-end">
+
+                <div class="col-md-4 mb-3">
+                    <label for="fechaInicio" class="form-label">Fecha inicial</label>
+                    <input type="date" id="fechaInicio" class="form-control">
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label for="fechaFin" class="form-label">Fecha final</label>
+                    <input type="date" id="fechaFin" class="form-control">
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <button type="button" id="btnConsultar" class="btn btn-primary-app w-100">
+                        Consultar reporte
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="row mb-4">
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Total de kilogramos recolectados</h6>
+                    <h3 id="totalKg">0 kg</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Cantidad de entregas</h6>
+                    <h3 id="cantidadEntregas">0</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Kilogramos por tipo de material</h5>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Material</th>
+                            <th>Total de kilogramos</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaMateriales">
+                        <tr>
+                            <td colspan="2" class="text-center">
+                                Seleccione un periodo para consultar
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Kilogramos por punto de acopio</h5>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Punto de acopio</th>
+                            <th>Total de kilogramos</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaPuntos">
+                        <tr>
+                            <td colspan="2" class="text-center">
+                                Seleccione un periodo para consultar
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Materiales almacenados y retirados</h5>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Estado</th>
+                            <th>Total de kilogramos</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaEstados">
+                        <tr>
+                            <td colspan="2" class="text-center">
+                                Seleccione un periodo para consultar
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Materiales recolectados</h5>
+                    <canvas id="graficoMateriales"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Estado de los materiales</h5>
+                    <canvas id="graficoEstados"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/reportes.js') }}"></script>
+
+{% endblock %}

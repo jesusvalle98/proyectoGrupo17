@@ -1,49 +1,38 @@
-
 document.addEventListener("DOMContentLoaded", function () {
-
     cargarEntregas();
-
     cargarPuntosEntrega();
     cargarMaterialesEntrega();
-
     let formulario = document.getElementById("formEntrega");
-
     if (formulario) {
         formulario.addEventListener("submit", function (evento) {
             evento.preventDefault();
             registrarEntrega();
         });
     }
-
     let buscar = document.getElementById("buscarEntrega");
     let estado = document.getElementById("filtroEstado");
     let fecha = document.getElementById("filtroFecha");
-
     if (buscar) {
         buscar.addEventListener("keyup", function () {
             cargarEntregas();
         });
     }
-
     if (estado) {
         estado.addEventListener("change", function () {
             cargarEntregas();
         });
     }
-
     if (fecha) {
         fecha.addEventListener("change", function () {
             cargarEntregas();
         });
     }
-
 });
 
 
 
 
 function cargarEntregas() {
-
     fetch("/api/entregas", {
         method: "GET",
         headers: {
@@ -52,57 +41,41 @@ function cargarEntregas() {
     })
     .then(response => response.json())
     .then(data => {
-
         let tabla = document.getElementById("tablaEntregas");
-
         if (!tabla) {
             return;
         }
-
         tabla.innerHTML = "";
-
         let buscar = document.getElementById("buscarEntrega");
         let estado = document.getElementById("filtroEstado");
         let fecha = document.getElementById("filtroFecha");
-
         let texto = buscar ? buscar.value.toLowerCase() : "";
         let estadoSeleccionado = estado ? estado.value : "";
         let fechaSeleccionada = fecha ? fecha.value : "";
-
         let encontrados = 0;
-
         for (let i = 0; i < data.length; i++) {
-
             let responsable = data[i].responsable.toLowerCase();
             let punto = data[i].punto.toLowerCase();
             let material = data[i].material.toLowerCase();
-
             let coincideTexto =
                 responsable.includes(texto) ||
                 punto.includes(texto) ||
                 material.includes(texto);
-
             let coincideEstado =
                 estadoSeleccionado === "" ||
                 data[i].estado === estadoSeleccionado;
-
             let coincideFecha =
                 fechaSeleccionada === "" ||
                 data[i].fecha === fechaSeleccionada;
-
             if (coincideTexto && coincideEstado && coincideFecha) {
-
                 let fila = tabla.insertRow();
-
                 fila.insertCell().textContent = data[i].id_entrega;
                 fila.insertCell().textContent = data[i].fecha;
                 fila.insertCell().textContent = data[i].responsable;
                 fila.insertCell().textContent = data[i].punto;
                 fila.insertCell().textContent = data[i].material;
                 fila.insertCell().textContent = data[i].peso_kg;
-
                 let celdaEstado = fila.insertCell();
-
                 if (data[i].estado === "almacenado") {
                     celdaEstado.innerHTML =
                         '<span class="badge bg-success">Almacenado</span>';
@@ -110,11 +83,8 @@ function cargarEntregas() {
                     celdaEstado.innerHTML =
                         '<span class="badge bg-secondary">Retirado</span>';
                 }
-
                 encontrados++;
-
             }
-
         }
 
         if (encontrados === 0) {
@@ -126,10 +96,8 @@ function cargarEntregas() {
                 </tr>
             `;
         }
-
     })
     .catch(error => console.log(error));
-
 }
 
 
