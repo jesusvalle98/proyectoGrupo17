@@ -1,0 +1,88 @@
+
+{% extends "base.html" %}
+
+{% block title %}Registrar retiro{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="mb-4">
+        <h2>Registrar nuevo retiro</h2>
+        <p class="text-secondary">
+            Selecciona las entregas que serán retiradas.
+        </p>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <h5 class="mb-3">Entregas almacenadas</h5>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Seleccionar</th>
+                            <th>Código</th>
+                            <th>Fecha</th>
+                            <th>Punto de acopio</th>
+                            <th>Material</th>
+                            <th>Peso (Kg)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaEntregasDisponibles">
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+
+            <h5 class="mb-3">Datos del retiro</h5>
+
+            <form id="formRetiro">
+
+                <div class="mb-3">
+                    <label for="fecha_retiro" class="form-label">
+                        Fecha del retiro
+                    </label>
+
+                    <input type="date" class="form-control"
+                           id="fecha_retiro" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="destino" class="form-label">
+                        Destino del material
+                    </label>
+
+                    <input type="text" class="form-control"
+                           id="destino" maxlength="150" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary-app">
+                    Registrar retiro
+                </button>
+
+                <a href="/retiros" class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/retiros.js') }}"></script>
+{% endblock %}

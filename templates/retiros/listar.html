@@ -1,0 +1,38 @@
+{% extends "base.html" %} {% block title %}Historial de retiros{% endblock %} {%
+block content %}
+
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2>Historial de retiros</h2>
+      <p class="text-secondary">
+        Consulta los retiros de materiales reciclables.
+      </p>
+    </div>
+
+    <a href="/retiros/nuevo" class="btn btn-primary-app"> Registrar retiro </a>
+  </div>
+
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Fecha del retiro</th>
+            <th>Destino</th>
+            <th>Responsable</th>
+            <th>Entregas</th>
+            <th>Peso total (Kg)</th>
+          </tr>
+        </thead>
+
+        <tbody id="tablaRetiros"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %} {% block scripts %}
+<script src="{{ url_for('static', filename='js/retiros.js') }}"></script>
+{% endblock %}

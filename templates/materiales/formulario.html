@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+
+{% block title %}Registrar material{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+    <p class="eyebrow">Módulo 2 · Catálogos</p>
+    <h1 class="page-title">Registrar material</h1>
+    <p class="text-secondary">Ingresa los datos del nuevo material reciclable.</p>
+</header>
+
+<section class="card table-card" style="max-width: 720px">
+    <div class="card-body p-4">
+
+        <form id="formMaterial">
+
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre del material</label>
+                <input type="text" class="form-control" id="nombre" required>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-primary-app" type="submit">
+                    Registrar material
+                </button>
+
+                <a class="btn btn-outline-secondary" href="/materiales">
+                    Cancelar
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/materiales.js') }}"></script>
+{% endblock %}

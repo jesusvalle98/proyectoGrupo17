@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block title %}Registrar entrega{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h2>Registrar nueva entrega</h2>
+    <p class="text-secondary">Completa los datos de la entrega de material reciclable.</p>
+
+    <form id="formEntrega">
+
+        <div class="mb-3">
+            <label for="responsable" class="form-label">Responsable</label>
+            <input type="text" class="form-control" id="responsable" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="id_punto" class="form-label">Punto de acopio</label>
+            <select id="id_punto" class="form-select" required>
+                <option value="">Seleccione un punto</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="id_tipo" class="form-label">Tipo de material</label>
+            <select id="id_tipo" class="form-select" required>
+                <option value="">Seleccione un material</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="fecha" class="form-label">Fecha</label>
+            <input type="date" class="form-control" id="fecha" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="peso_kg" class="form-label">Peso (Kg)</label>
+            <input type="number" class="form-control" id="peso_kg"
+                   step="0.01" min="0.01" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary-app">
+            Registrar entrega
+        </button>
+
+        <a href="/entregas" class="btn btn-outline-secondary">
+            Cancelar
+        </a>
+
+    </form>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/entregas.js') }}"></script>
+{% endblock %}

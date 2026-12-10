@@ -1,0 +1,56 @@
+{% extends "base.html" %} {% block title %}Registrar punto de acopio · Sistema
+de Gestión de Residuos Reciclables{% endblock %} {% block content %}
+
+<header class="page-header">
+  <p class="eyebrow">Módulo 2 · Puntos de acopio</p>
+  <h1 class="page-title">Registrar punto de acopio</h1>
+  <p class="text-secondary">
+    Completa los datos para registrar un nuevo lugar de recepción.
+  </p>
+</header>
+
+<section class="card table-card" style="max-width: 720px">
+  <div class="card-body p-4">
+    <form id="formPunto">
+      <div class="mb-3">
+        <label class="form-label" for="nombre"> Nombre del punto </label>
+
+        <input
+          class="form-control"
+          type="text"
+          id="nombre"
+          maxlength="100"
+          required
+          placeholder="Ej. Punto de acopio central"
+        />
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label" for="direccion"> Dirección </label>
+
+        <input
+          class="form-control"
+          type="text"
+          id="direccion"
+          maxlength="200"
+          required
+          placeholder="Calle, avenida, número y zona"
+        />
+      </div>
+
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-primary-app" type="submit">
+          Registrar punto
+        </button>
+
+        <a class="btn btn-outline-secondary" href="/puntos_acopio">
+          Cancelar
+        </a>
+      </div>
+    </form>
+  </div>
+</section>
+
+{% endblock %} {% block scripts %}
+<script src="{{ url_for('static', filename='js/puntos.js') }}"></script>
+{% endblock %}

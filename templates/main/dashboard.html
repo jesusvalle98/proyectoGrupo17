@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block title %}Inicio · Sistema de Gestión de Residuos Reciclables{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+    <p class="eyebrow">Inicio</p>
+
+    <h1 class="page-title" id="saludoUsuario">
+        Cargando usuario...
+    </h1>
+
+    <p class="text-secondary">
+        Bienvenido al sistema de gestión de residuos reciclables.
+    </p>
+</header>
+
+<section class="dashboard-grid" aria-label="Módulos del sistema">
+
+    <a class="module-card card" href="/puntos_acopio">
+        <i data-lucide="map-pin" aria-hidden="true"></i>
+        <h2>Puntos de acopio</h2>
+        <span class="module-card-action">Abrir módulo</span>
+    </a>
+
+    <a class="module-card card" href="/materiales">
+        <i data-lucide="recycle" aria-hidden="true"></i>
+        <h2>Materiales</h2>
+        <span class="module-card-action">Abrir módulo</span>
+    </a>
+
+    <a class="module-card card" href="/entregas">
+        <i data-lucide="package" aria-hidden="true"></i>
+        <h2>Entregas</h2>
+        <span class="module-card-action">Abrir módulo</span>
+    </a>
+
+
+    <a class="module-card card" href="/retiros">
+        <i data-lucide="truck" aria-hidden="true"></i>
+        <h2>Retiros</h2>
+        <span class="module-card-action">Abrir módulo</span>
+    </a>
+
+
+    
+
+    <a class="module-card card" href="/admin/usuarios">
+        <i data-lucide="user" aria-hidden="true"></i>
+        <h2>Usuarios</h2>
+        <span class="module-card-action">Abrir módulo</span>
+    </a>
+
+    <a class="module-card card" href="/reportes">
+        <i data-lucide="bar-chart" aria-hidden="true"></i>
+        <h2>Reportes</h2>
+        <span class="module-card-action">Abrir módulo</span>
+    </a>
+</section>
+
+{% endblock %}

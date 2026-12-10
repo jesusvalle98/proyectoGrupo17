@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+
+{% block title %}Tipos de materiales{% endblock %}
+
+{% block content %}
+
+<header class="page-header d-flex flex-wrap justify-content-between align-items-start gap-3">
+    <div>
+        <p class="eyebrow">Módulo 2 · Catálogos</p>
+        <h1 class="page-title">Tipos de materiales</h1>
+        <p class="text-secondary mb-0">
+            Administra los materiales reciclables aceptados por el sistema.
+        </p>
+    </div>
+
+    <a class="btn btn-primary-app" href="/materiales/nuevo">
+        Registrar material
+    </a>
+</header>
+
+<section class="card table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th class="text-center">Código</th>
+                    <th class="text-center">Nombre del material</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaMateriales" class="text-center">
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/materiales.js') }}"></script>
+{% endblock %}

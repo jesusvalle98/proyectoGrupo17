@@ -1,0 +1,108 @@
+{% extends "base.html" %} {% block title %}Puntos de acopio · Sistema de Gestión
+de Residuos Reciclables{% endblock %} {% block content %}
+
+<header
+  class="page-header d-flex flex-wrap justify-content-between align-items-start gap-3"
+>
+  <div>
+    <h1 class="page-title">Puntos de acopio</h1>
+    <p class="text-secondary mb-0">
+      Consulta y administra los lugares donde se reciben residuos reciclables.
+    </p>
+  </div>
+
+  <a
+    id="btnRegistrar"
+    class="btn btn-primary-app d-inline-flex align-items-center gap-2"
+    href="/puntos/nuevo"
+  >
+    <i data-lucide="plus" aria-hidden="true"></i>
+    Registrar punto
+  </a>
+</header>
+
+<section class="card table-card" aria-label="Listado de puntos de acopio">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th class="text-center">Código</th>
+          <th class="text-center">Nombre</th>
+          <th class="text-center">Dirección</th>
+          <th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaPuntos"></tbody>
+    </table>
+  </div>
+</section>
+
+{% endblock %} {% block scripts %}
+<script src="{{ url_for('static', filename='js/puntos.js') }}"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    listarPuntos();
+  });
+
+  function listarPuntos() {
+    let tabla = document.getElementById("tablaPuntos");
+
+    fetch("/api/puntos", {
+      headers: {
+        Authorization: "Bearer " + localStorage.getItem("access_token"),
+      },
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        tabla.innerHTML = "";
+
+        if (data.error) {
+          alert(data.error);
+          return;
+        }
+
+        for (let i = 0; i < data.length; i++) {
+          let fila = tabla.insertRow();
+
+          fila.insertCell().textContent = data[i].id_punto;
+          fila.insertCell().textContent = data[i].nombre;
+          fila.insertCell().textContent = data[i].direccion;
+
+          let celda = fila.insertCell();
+
+          let modificar = document.createElement("button");
+          modificar.textContent = "Editar";
+          modificar.className = "btn btn-sm btn-outline-success";
+          modificar.disabled = false;
+          modificar.onclick = function () {
+            window.location.href = "/puntos/editar/" + data[i].id_punto;
+          };
+
+          celda.appendChild(modificar);
+
+          let eliminar = document.createElement("button");
+          eliminar.textContent = "Eliminar";
+          eliminar.className = "btn btn-sm btn-outline-danger ms-2";
+          eliminar.onclick = function() {
+            eliminarPunto(data[i].id_punto);
+          };
+
+          celda.appendChild(eliminar);
+        }
+
+        if (data.length === 0) {
+          let fila = tabla.insertRow();
+          let celda = fila.insertCell();
+
+          celda.colSpan = 4;
+          celda.textContent = "No hay puntos de acopio registrados.";
+          celda.className = "text-center text-secondary py-5";
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+        alert("Error al cargar los puntos de acopio");
+      });
+  }
+</script>
+{% endblock %}
